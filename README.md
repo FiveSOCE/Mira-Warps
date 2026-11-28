@@ -4,14 +4,14 @@ EssentialsX-backed warp and spawn presentation layer for the Mira Paper server s
 
 MiraWarps provides a clean paginated warp GUI and a Mira-owned `/spawn` warmup/cooldown flow while leaving EssentialsX authoritative for warp data and EssentialsSpawn authoritative for the final spawn location.
 
-## Version-specific downloads
+## Downloads and compatibility
 
-| Paper version | Java | JAR name | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | 17 | `MiraWarps_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Warps/releases/download/dev-1.18.2/MiraWarps_1.18.2.jar) |
-| **1.21.11–26.2** | Java 21 baseline; modern Paper may require Java 25 | `MiraWarps_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Warps/releases/download/compat-modern-1.21.11-26.2/MiraWarps_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraWarps_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Warps/releases/download/dev-1.18.2/MiraWarps_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraWarps_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Warps/releases/download/compat-modern-1.21.11-26.2/MiraWarps_1.21.11-26.2.jar) |
 
-Both release assets have passed CI and have been verified on GitHub. Full runtime validation and Paper 1.19–1.21.10 compatibility remain unverified.
+Install only one versioned JAR. Release assets are published; complete in-game compatibility is not implied by compilation.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Warps/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Warps) · [All releases](https://github.com/FiveSOCE/Mira-Warps/releases)
 
@@ -124,10 +124,3 @@ plugins/MiraWarps/spawn-data.yml
 
 Keeping these responsibilities separate prevents duplicate timers and duplicate particle/sound effects.
 
-## Building
-
-```bash
-gradle clean build
-```
-
-The output JAR is created in `build/libs/`.
