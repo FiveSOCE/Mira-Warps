@@ -1,28 +1,28 @@
-# MiraWarps
+# ValkyriaWarps
 
 EssentialsX-backed warp and spawn presentation layer for the Mira Paper server suite.
 
-MiraWarps provides a clean paginated warp GUI and a Mira-owned `/spawn` warmup/cooldown flow while leaving EssentialsX authoritative for warp data and EssentialsSpawn authoritative for the final spawn location.
+ValkyriaWarps provides a clean paginated warp GUI and a Mira-owned `/spawn` warmup/cooldown flow while leaving EssentialsX authoritative for warp data and EssentialsSpawn authoritative for the final spawn location.
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraWarps_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Warps/releases/download/dev-1.18.2/MiraWarps_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraWarps_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Warps/releases/download/compat-modern-1.21.11-26.2/MiraWarps_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraWarps_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Warps/releases/download/dev-1.18.2/MiraWarps_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaWarps_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Warps/actions) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** Modern rebrand CI and release verification pending. In-game migration testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Warps/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Warps) · [All releases](https://github.com/FiveSOCE/Mira-Warps/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Warps/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Warps) · [All releases](https://github.com/FiveSOCE/Valkyria-Warps/releases)
 
 ## Dependencies and compatibility
 
 - **Required:** Matching Paper and Java runtime, and an **EssentialsX** version compatible with your Paper server. The plugin descriptor has the hard dependency `Essentials`.
 - **Optional:** EssentialsSpawn (required specifically for `/spawn` and `/setspawn` functionality), MiraCosmetics for teleport visuals, MiraCombatTag for teleport command restrictions.
 - **MiraCore:** Not required.
-- EssentialsX retains warp locations and named-warp handling. MiraWarps provides the warp selection GUI and its own spawn warmup/cooldown without a duplicate Essentials teleport timer.
+- EssentialsX retains warp locations and named-warp handling. ValkyriaWarps provides the warp selection GUI and its own spawn warmup/cooldown without a duplicate Essentials teleport timer.
 - On Paper 1.18.2 use a compatible EssentialsX/EssentialsSpawn pair; newer EssentialsX JARs may not support Java 17.
 - Back up `plugins/MiraWarps/` and the Essentials warp/spawn data before switching builds.
 
@@ -40,7 +40,7 @@ Bypass permissions: `mirawarps.spawn.bypass.warmup` and `mirawarps.spawn.bypass.
 
 ## Warp GUI
 
-MiraWarps reads warp names live from EssentialsX and does not maintain a second warp database.
+ValkyriaWarps reads warp names live from EssentialsX and does not maintain a second warp database.
 
 - `/mwarps` opens the GUI
 - `/warp` with no warp name routes into the GUI
@@ -52,7 +52,7 @@ Selecting a warp dispatches the Essentials namespaced warp command. Essentials c
 
 ## Spawn Flow
 
-MiraWarps owns the player-facing `/spawn` flow while EssentialsSpawn remains the final spawn/setspawn backend.
+ValkyriaWarps owns the player-facing `/spawn` flow while EssentialsSpawn remains the final spawn/setspawn backend.
 
 Spawn supports:
 
@@ -69,24 +69,24 @@ MiraCombatTag's global command lockdown can block `/spawn` before the teleport b
 
 ## Single Warmup Ownership — v0.1.8
 
-MiraWarps now owns the **single** configured `/spawn` warmup.
+ValkyriaWarps now owns the **single** configured `/spawn` warmup.
 
-After MiraWarps finishes its own warmup and cooldown checks, it teleports directly to the EssentialsSpawn location instead of starting a second Essentials teleport timer. This removes the previous double-warmup behavior.
+After ValkyriaWarps finishes its own warmup and cooldown checks, it teleports directly to the EssentialsSpawn location instead of starting a second Essentials teleport timer. This removes the previous double-warmup behavior.
 
-The final destination remains the configured EssentialsX Spawn location; MiraWarps simply prevents two independent warmup systems from competing.
+The final destination remains the configured EssentialsX Spawn location; ValkyriaWarps simply prevents two independent warmup systems from competing.
 
 ## MiraCosmetics Integration
 
-MiraWarps does not render its own teleport particles.
+ValkyriaWarps does not render its own teleport particles.
 
 When MiraCosmetics is installed:
 
-- teleport warmup presentation begins with the real MiraWarps spawn queue
+- teleport warmup presentation begins with the real ValkyriaWarps spawn queue
 - cancellation presentation fires if movement cancels the queue
 - completion presentation fires only after the actual successful Bukkit/Paper teleport
 - player Visual and Audio toggles are respected independently
 
-This keeps MiraWarps responsible for teleport state while MiraCosmetics owns presentation.
+This keeps ValkyriaWarps responsible for teleport state while MiraCosmetics owns presentation.
 
 ## Commands
 
@@ -97,7 +97,7 @@ This keeps MiraWarps responsible for teleport state while MiraCosmetics owns pre
 | `/warp` | normal warp access | Opens the GUI when no warp name is provided. |
 | `/warps` | normal warp access | Opens the GUI. |
 | `/warp <name>` | Essentials permissions | Direct Essentials named warp. |
-| `/spawn` | `mirawarps.spawn` | Runs the MiraWarps spawn flow. |
+| `/spawn` | `mirawarps.spawn` | Runs the ValkyriaWarps spawn flow. |
 | `/setspawn` | `mirawarps.setspawn` | Uses the EssentialsSpawn backend to set spawn. |
 
 ## Spawn Permissions
@@ -121,7 +121,11 @@ plugins/MiraWarps/spawn-data.yml
 
 - **EssentialsX** owns warp definitions and named-warp behavior.
 - **EssentialsSpawn** owns the configured spawn location.
-- **MiraWarps** owns the GUI and player-facing spawn queue/warmup/cooldown.
+- **ValkyriaWarps** owns the GUI and player-facing spawn queue/warmup/cooldown.
 - **MiraCosmetics** owns teleport visual/audio presentation.
 
 Keeping these responsibilities separate prevents duplicate timers and duplicate particle/sound effects.
+
+## Migration compatibility
+
+New command `/valkyriawarps` retains aliases `mwarps, mwarp, mirawarps, vwarps`. Legacy `MiraWarps` identity, Java API classes and `mirawarps.*` permissions remain supported. Existing data is copied from `plugins/MiraWarps/` without overwriting destination files. EssentialsX data remains authoritative and untouched. Back up before migration.

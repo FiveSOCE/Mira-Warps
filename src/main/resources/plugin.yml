@@ -1,22 +1,23 @@
-name: MiraWarps
+name: ValkyriaWarps
+provides: [MiraWarps]
 version: 0.1.7
-main: com.mira.warps.MiraWarpsPlugin
+main: com.valkyria.warps.ValkyriaWarpsPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: EssentialsX-backed warps plus first-class Spawn routing for the Mira plugin ecosystem.
+description: EssentialsX-backed warps plus first-class Spawn routing for the Valkyria plugin ecosystem.
 depend: [Essentials]
 softdepend: [EssentialsSpawn, MiraCosmetics]
 
 commands:
-  mwarps:
-    description: Opens the MiraWarps GUI.
-    usage: /mwarps
-    aliases: [mwarp]
+  valkyriawarps:
+    aliases: [mwarps, mwarp, mirawarps, vwarps]
+    description: Opens the ValkyriaWarps GUI.
+    usage: /valkyriawarps
     permission: mirawarps.use
 
 permissions:
   mirawarps.use:
-    description: Allows access to the MiraWarps GUI.
+    description: Allows access to the ValkyriaWarps GUI.
     default: true
   mirawarps.spawn:
     description: Allows /spawn through MiraWarps.
@@ -25,8 +26,33 @@ permissions:
     description: Allows /setspawn through MiraWarps.
     default: op
   mirawarps.spawn.bypass.warmup:
-    description: Bypasses the MiraWarps spawn warmup.
+    description: Bypasses the ValkyriaWarps spawn warmup.
     default: op
   mirawarps.spawn.bypass.cooldown:
-    description: Bypasses the MiraWarps spawn cooldown.
+    description: Bypasses the ValkyriaWarps spawn cooldown.
     default: op
+
+  valkyriawarps.use:
+    default: false
+    children:
+      mirawarps.use: true
+
+  valkyriawarps.spawn:
+    default: false
+    children:
+      mirawarps.spawn: true
+
+  valkyriawarps.setspawn:
+    default: false
+    children:
+      mirawarps.setspawn: true
+
+  valkyriawarps.spawn.bypass.warmup:
+    default: false
+    children:
+      mirawarps.spawn.bypass.warmup: true
+
+  valkyriawarps.spawn.bypass.cooldown:
+    default: false
+    children:
+      mirawarps.spawn.bypass.cooldown: true
