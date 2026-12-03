@@ -9,9 +9,9 @@ ValkyriaWarps provides a clean paginated warp GUI and a Mira-owned `/spawn` warm
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraWarps_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Warps/releases/download/dev-1.18.2/MiraWarps_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaWarps_1.21.11-26.3.jar` | [Download modern ValkyriaWarps JAR](https://github.com/FiveSOCE/Valkyria-Warps/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaWarps_1.21.11-26.3.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaWarps_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Warps/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaWarps_1.21.11-26.3.jar) |
 
-**Build status:** Modern compatibility jobs, baseline build and release download verification passed in CI. In-game migration testing remains outstanding.
+**Build status:** Modern build passed ([CI run 47097185576](https://github.com/FiveSOCE/Valkyria-Warps/actions/runs/47097185576)), source `f783a15`. Published JAR SHA-256: `0aa81be7aa624b8a4522d4dc830476846b98be3e5d820036a108a7c3accb49aa`. Live integration testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
@@ -129,3 +129,9 @@ Keeping these responsibilities separate prevents duplicate timers and duplicate 
 ## Migration compatibility
 
 New command `/valkyriawarps` retains aliases `mwarps, mwarp, mirawarps, vwarps`. Legacy `MiraWarps` identity, Java API classes and `mirawarps.*` permissions remain supported. Existing data is copied from `plugins/MiraWarps/` without overwriting destination files. EssentialsX data remains authoritative and untouched. Back up before migration.
+
+## Seasons integration verification (modern build)
+
+Requires explicit configuration of seasonal player warp names and confirmation of classification; protects spawn, resetvault and configured protected warps.
+
+Use only on a disposable staging server until full integration testing passes.
