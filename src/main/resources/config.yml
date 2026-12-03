@@ -13,3 +13,9 @@ spawn:
   cancel-on-move: true
   show-in-warps-gui: false
   gui-material: NETHER_STAR
+
+# Essentials warps have no reliable player ownership in this bridge. Explicit names only.
+seasonal-reset:
+  confirm-warp-classification: false
+  player-warps: []
+  protected-warps: [spawn, resetvault]
